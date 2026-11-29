@@ -1,5 +1,11 @@
 {
-  "extends": [
-    "config:base"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>hideokamoto/renovate-config"],
+  "packageRules": [
+    {
+      "description": "The documentation site under website/ deploys on every main push, so its updates stay manual.",
+      "matchFileNames": ["website/**"],
+      "automerge": false
+    }
   ]
 }
