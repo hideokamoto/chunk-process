@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { copyFileSync } from 'fs'
 import { resolve } from 'path'
 import dts from 'vite-plugin-dts'
 
@@ -20,7 +21,12 @@ export default defineConfig({
   plugins: [
     dts({
       include: ['libs/**/*.ts'],
-      outDir: 'dist'
+      outDir: 'dist',
+      // package.json has no "type": "module", so TypeScript reads index.d.ts as CommonJS types.
+      // The "import" condition needs its own .d.mts next to index.mjs.
+      afterBuild: () => {
+        copyFileSync(resolve(__dirname, 'dist/index.d.ts'), resolve(__dirname, 'dist/index.d.mts'))
+      }
     })
   ],
   test: {
