@@ -17,25 +17,31 @@ describe('package entry points', () => {
     ['main', pkg.main],
     ['module', pkg.module],
     ['types', pkg.types],
-    ['exports.types', entry.types],
-    ['exports.import', entry.import],
-    ['exports.require', entry.require]
+    ['exports.import.types', entry.import.types],
+    ['exports.import.default', entry.import.default],
+    ['exports.require.types', entry.require.types],
+    ['exports.require.default', entry.require.default]
   ])('%s points to an existing file', (_name, path: string) => {
     expect(existsSync(abs(path))).toBe(true)
   })
 
-  it('main and exports.require point to the same CJS file', () => {
-    expect(abs(pkg.main)).toBe(abs(entry.require))
+  it('main and exports.require.default point to the same CJS file', () => {
+    expect(abs(pkg.main)).toBe(abs(entry.require.default))
   })
 
-  it('module and exports.import point to the same ESM file', () => {
-    expect(abs(pkg.module)).toBe(abs(entry.import))
+  it('module and exports.import.default point to the same ESM file', () => {
+    expect(abs(pkg.module)).toBe(abs(entry.import.default))
+  })
+
+  it('import and require have type declarations of their own module format', () => {
+    expect(entry.import.types).toMatch(/\.d\.mts$/)
+    expect(entry.require.types).toMatch(/\.d\.ts$/)
   })
 
   it('require() resolves the package as CJS', () => {
     const out = execFileSync(
       process.execPath,
-      ['-e', "const m=require(process.argv[1]);console.log(typeof m.arrayBatch,typeof m.batchProcess)", abs(entry.require)],
+      ['-e', "const m=require(process.argv[1]);console.log(typeof m.arrayBatch,typeof m.batchProcess)", abs(entry.require.default)],
       { encoding: 'utf8' }
     )
     expect(out.trim()).toBe('function function')
@@ -44,7 +50,7 @@ describe('package entry points', () => {
   it('import resolves the package as ESM', () => {
     const out = execFileSync(
       process.execPath,
-      ['--input-type=module', '-e', "const m=await import(process.argv[1]);console.log(typeof m.arrayBatch,typeof m.batchProcess,typeof m.default)", abs(entry.import)],
+      ['--input-type=module', '-e', "const m=await import(process.argv[1]);console.log(typeof m.arrayBatch,typeof m.batchProcess,typeof m.default)", abs(entry.import.default)],
       { encoding: 'utf8' }
     )
     expect(out.trim()).toBe('function function function')
