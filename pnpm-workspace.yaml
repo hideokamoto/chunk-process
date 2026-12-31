@@ -1,2 +1,8 @@
 allowBuilds:
   esbuild: true
+# vite-plugin-dts 4 pulls in @vue/language-core (minimatch 9) and
+# @microsoft/api-extractor (semver ~7.7.4). The advisories on them are fixed only
+# in minimatch 11 and semver 7.8.6. Remove each entry once the dependents allow it.
+overrides:
+  '@vue/language-core>minimatch': ^11.0.25
+  semver@~7.7.4: ^7.8.6
