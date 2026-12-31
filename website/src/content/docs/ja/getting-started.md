@@ -34,7 +34,7 @@ for (const item of items) {
 npm install chunk-process
 ```
 
-Node.js 18 以降が必要です。
+Node.js 22.x、24.x、または 26.x 以降が必要です。
 
 ## 使い方
 

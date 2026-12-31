@@ -59,7 +59,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22.0.0 || ^24.0.0 || >=26.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
